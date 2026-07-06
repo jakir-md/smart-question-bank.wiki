@@ -1,5 +1,3 @@
-# Usage
-
 The **Smart Question Bank** is designed to help Bangladeshi students prepare for academic and competitive examinations through intelligent question management, practice, and performance analysis.
 
 The system supports two primary user roles:
