@@ -10,9 +10,9 @@
 
 ## Decisions Made
 
-* Finalized the key user stories that represent the core functionalities of the system.
-* Excluded less significant or duplicate scenarios to keep the project scope clear and manageable.
-* Agreed that the approved user stories will be documented in the SRS before moving to the design phase.
+* Decided to use **JavaScript** as the primary programming language for the Smart Question Bank project.
+* Agreed to use **JSDoc** as the standard documentation format for documenting the codebase, including functions, classes, and modules.
+* Confirmed that all team members will follow the JSDoc documentation standard to maintain consistent, readable, and maintainable code throughout the project.
 
 ## General Discussion
 
