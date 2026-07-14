@@ -428,3 +428,187 @@ function calculateArea(width, height) {
 }
 ```
 
+**Rule**: Every function must have JSDoc comments with `@param` and `@returns`.
+
+---
+
+## 5. ESLint Setup
+
+### Step 1: Install ESLint
+
+```bash
+# Using Yarn (recommended)
+yarn add eslint --dev
+
+# Using npm
+npm install eslint --save-dev
+```
+
+---
+
+### Step 2: Initialize ESLint
+
+```bash
+# Using Yarn
+yarn run eslint --init
+
+# Using npm
+npx eslint --init
+```
+
+Select these options:
+- To check syntax and find problems
+- JavaScript modules (import/export)
+- None of these (for framework)
+- No (for TypeScript)
+- Browser
+- Yes to install
+- Yarn (package manager)
+
+---
+
+### Step 3: Create ESLint Configuration
+
+Create `eslint.config.mjs` in your project root:
+
+```javascript
+// eslint.config.mjs
+
+export default [
+  {
+    // Ignore these directories
+    ignores: ['node_modules/**', 'dist/**', 'build/**'],
+  },
+  {
+    languageOptions: {
+      ecmaVersion: 2021,
+      sourceType: 'module',
+    },
+    rules: {
+      // ----- NAMING CONVENTIONS -----
+      'camelcase': ['error', { properties: 'always' }],
+      'new-cap': ['error', { newIsCap: true }],
+      
+      // ----- LAYOUT CONVENTIONS -----
+      'indent': ['error', 2],
+      'max-len': ['error', { code: 100 }],
+      'semi': ['error', 'always'],
+      'brace-style': ['error', '1tbs', { allowSingleLine: false }],
+      'curly': ['error', 'all'],
+      'space-infix-ops': ['error'],
+      'comma-spacing': ['error', { before: false, after: true }],
+      'eol-last': ['error', 'always'],
+      
+      // ----- COMMENTS -----
+      'spaced-comment': ['error', 'always', { exceptions: ['-', '+'] }],
+    },
+  },
+];
+```
+
+---
+
+### Step 4: Add Scripts to package.json
+
+```json
+{
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  }
+}
+```
+
+---
+
+### Step 5: Run ESLint
+
+```bash
+# Check for errors
+yarn lint
+
+# Auto-fix errors
+yarn lint:fix
+```
+
+---
+
+## 6. VS Code Integration
+
+### Step 1: Install ESLint Extension
+
+1. Open VS Code
+2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (Mac)
+3. Search for "ESLint"
+4. Install the official ESLint extension by Microsoft
+
+---
+
+### Step 2: Configure VS Code Settings
+
+Create `.vscode/settings.json` in your project:
+
+```json
+{
+  // Enable ESLint for these file types
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  
+  // Auto-fix on save
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  
+  // Show ESLint errors as you type
+  "eslint.run": "onType",
+  
+  // Use the project's ESLint version
+  "eslint.useFlatConfig": true
+}
+```
+
+---
+
+### Step 3: See ESLint in Action
+
+When you write code that violates the rules:
+- Red squiggly lines appear under errors
+- Problems appear in the Problems tab (`Ctrl+Shift+M`)
+- Save file to auto-fix issues
+
+---
+
+## Quick Reference Card
+
+| Category | Rule | Good | Bad |
+|----------|------|------|-----|
+| Variables | camelCase | userName | UserName |
+| Constants | UPPER_SNAKE | MAX_LIMIT | maxLimit |
+| Classes | PascalCase | UserProfile | userProfile |
+| Booleans | is/has/should | isActive | active |
+| Indentation | 2 spaces | 2 spaces | 4 spaces |
+| Semicolons | Always | x = 5; | x = 5 |
+| Brace Style | Same line | if () { | if ()\n{ |
+| Spaces | Around ops | a + b | a+b |
+| Line Length | 100 chars | short line | very long line |
+
+---
+
+## TL;DR - Minimum Requirements
+
+If you only remember these 10 rules:
+
+1. Variables = `camelCase`
+2. Constants = `UPPER_SNAKE_CASE`
+3. Classes = `PascalCase`
+4. Booleans = start with `is`/`has`/`should`
+5. Use 2 spaces for indentation
+6. Always use semicolons `;`
+7. Opening brace on same line
+8. Spaces around operators and after commas
+9. Max 100 characters per line
+10. Document functions with JSDoc
