@@ -267,6 +267,175 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "System error -- please try again later."
 ---
 
+ ## Module 5: Homepage & Subject Navigation
+
+### SRS-5.1 Homepage – Class-Based Subject Display
+**User Story:** As a Student, Teacher, or Moderator, I want the homepage to display all subjects matching my class level, so I can quickly access relevant NCTB curriculum question banks.
+
+### Success Criteria
+* **(a)** Displays active, admin-configured subjects for the user's default class level immediately after login.
+* **(b)** Automatically refreshes to show updated subjects when a permitted alternative class level is selected.
+* **(c)** Displays each subject as a clickable card or tile that links directly to its Question Bank.
+
+### Failure Messages
+* **(a)** No subjects are currently available for the selected class.
+* **(b)** Unable to load subjects. Please try again later.
+* **(c)** You are not authorized to access this class level.
+* **(d)** System error -- unable to retrieve subject information.
+
+
+### SRS-5.2 Class Level Selection
+ **User Story:** As a Student, Teacher, or Moderator, I want to select a class level from an authorized list to view its respective subjects and question banks.
+
+### Success Criteria
+* **(a)** Renders a list of available class levels filtered by the user's access permissions.
+* **(b)** Highlights the active class and automatically refreshes the homepage upon selection.
+* **(c)** Persists the selected class as active until explicitly changed or the user logs out.
+
+### Failure Messages
+* **(a)** Selected class is not available.
+* **(b)** You do not have permission to access this class.
+* **(c)** Unable to switch class. Please try again.
+* **(d)** System error -- unable to load class information.
+
+
+
+### SRS-5.3 Subject Card Display
+ **User Story:** As a Student, Teacher, or Moderator, I want each subject presented as an individual card so that I can easily recognize and select it.
+
+### Success Criteria
+* **(a)** Each card displays the subject name in a responsive grid layout.
+* **(b)** Cards are sorted strictly by the administrator-defined display order.
+* **(c)** Clicking a card opens the corresponding Question Bank target view.
+
+### Failure Messages
+* **(a)** Subject information is unavailable.
+* **(b)** Unable to open the selected subject.
+* **(c)** System error -- unable to load subject.
+
+
+### SRS-5.4 Question Bank Navigation
+ **User Story:** As a Student, Teacher, or Moderator, I want to open a subject's Question Bank seamlessly from the homepage without re-authenticating.
+
+### Success Criteria
+* **(a)** Redirects the user to the correct Question Bank without requiring an additional login.
+* **(b)** Displays the active subject name on the Question Bank page.
+* **(c)** Filters and displays only questions mapped to the selected subject.
+
+### Failure Messages
+* **(a)** Question Bank not found.
+* **(b)** Unable to load Question Bank.
+* **(c)** Access denied.
+* **(d)** System error -- unable to retrieve questions.
+
+
+### SRS-5.5 Curriculum-Based Subject Filtering
+ **User Story:** As a Student, Teacher, or Moderator, I want subjects strictly filtered by the selected class level so that I do not see curriculum data from other classes.
+
+### Success Criteria
+* **(a)** Fetches and shows subjects mapped to the active class, excluding all other levels.
+* **(b)** Uses the admin's NCTB curriculum configuration for exact mappings.
+* **(c)** Applies newly updated admin curriculum changes immediately upon session refresh.
+
+### Failure Messages
+* **(a)** No curriculum configuration found.
+* **(b)** No subjects available for this curriculum.
+* **(c)** Unable to retrieve curriculum information.
+* **(d)** System error -- please try again later.
+
+
+### SRS-5.6 Display Subject Availability
+ **User Story:** As a Student, Teacher, or Moderator, I want to see if a subject has active learning materials so I know which question banks are ready to use.
+
+### Success Criteria
+* **(a)** Renders subjects with populated question banks as active and accessible.
+* **(b)** Labels unpopulated subjects as "Coming Soon" and blocks access unless overridden by an admin.
+* **(c)** Updates availability status dynamically when new question banks are published.
+
+### Failure Messages
+* **(a)** No questions are available for this subject.
+* **(b)** Question Bank is under preparation.
+* **(c)** Unable to retrieve question availability.
+* **(d)** System error -- please try again.
+
+### SRS-5.7 Homepage Loading and Refresh
+ **User Story:** As a Student, Teacher, or Moderator, I want the homepage to load fast and synchronize class transitions instantly to avoid navigation delays.
+
+### Success Criteria
+* **(a)** Loads the homepage and retrieves subject configurations within standard system timeout limits.
+* **(b)** Triggers a smooth layout refresh immediately following a class level change.
+* **(c)** Keeps session-state data synchronized between the class level and the subject list.
+
+### Failure Messages
+* **(a)** Homepage failed to load.
+* **(b)** Unable to retrieve subject information.
+* **(c)** Connection lost. Please refresh the page.
+* **(d)** System error -- homepage is temporarily unavailable.
+
+## Module 6: Examination Evaluation & Marks Submission
+
+### SRS-6.1 Configure Exam Evaluation Period
+ **User Story:** As an Examination Administrator, I want to set the evaluation period for each examination and subject, so that teachers can assess students' answer scripts within the scheduled time set by the institution.
+
+### Success Criteria
+* **(a)** Allows the administrator to select an examination (e.g., First Term, Half-Yearly, Annual, SSC/HSC Test) and its corresponding subject.
+* **(b)** Captures the specific evaluation start date and end date.
+* **(c)** Validates that the end date is strictly later than the start date before saving the configuration.
+* **(d)** Restricts script evaluation access for assigned teachers exclusively to this configured active period.
+
+### Failure Messages
+* **(a)** The evaluation end date must be later than the start date.
+* **(b)** An evaluation period has already been configured for this examination.
+* **(c)** Please complete all required information.
+* **(d)** Unable to save the evaluation schedule. Please try again.
+
+
+### SRS-6.2 Restrict Evaluation Outside Scheduled Period
+ **User Story:** As a Teacher, I want to evaluate answer scripts only during the scheduled evaluation period, so that the examination process follows the institution's academic calendar.
+
+### Success Criteria
+* **(a)** System validates current system time against the configured evaluation period on every access attempt.
+* **(b)** Blocks script entry and marks modification if the evaluation period is inactive (not started or expired).
+* **(c)** Displays a contextual informational message when access is restricted due to timing constraints.
+
+### Failure Messages
+* **(a)** The evaluation period has not started yet.
+* **(b)** The evaluation period has ended.
+* **(c)** You are not assigned to evaluate this subject.
+* **(d)** Unable to verify the evaluation schedule. Please try again.
+
+
+### SRS-6.3 Submit Student Evaluation
+ **User Story:** As a Teacher, I want to submit students' marks after completing the evaluation, so that the examination results are stored accurately and can be included in the final result.
+
+### Success Criteria
+* **(a)** Enforces input constraints ensuring entered marks are non-negative and do not exceed the subject's maximum mark ceiling.
+* **(b)** Commits completed marks successfully to the secure examination record database.
+* **(c)** Dynamically computes and updates the student's total marks, GPA, and letter grade per institutional rules upon submission.
+* **(d)** Automatically logs full audit metadata including submission timestamp and evaluator credentials.
+
+### Failure Messages
+* **(a)** Marks cannot exceed the full marks.
+* **(b)** Marks cannot be negative.
+* **(c)** Please enter all required marks before submitting.
+* **(d)** Unable to save the evaluation. Please try again.
+* **(e)** An error occurred while calculating the student's result.
+
+
+### SRS-6.4 Access Assigned Answer Scripts
+ **User Story:** As a Teacher, I want to access only the subjects and answer scripts assigned to me, so that I can evaluate the correct students' examinations.
+
+### Success Criteria
+* **(a)** Filters the evaluation interface to show only examinations, subjects, and student rosters explicitly assigned to the logged-in teacher by the admin.
+* **(b)** Blocks access to unauthorized class or subject panels.
+* **(c)** Tracks all marks entry and viewing sessions within an immutable examination audit log.
+
+### Failure Messages
+* **(a)** You are not authorized to evaluate this subject.
+* **(b)** Your session has expired. Please log in again.
+* **(c)** Access denied.
+* **(d)** Unable to verify your permissions. Please try again.
+---
 ### 3.2 Non-Functional Requirements
 
 #### Performance Requirements
