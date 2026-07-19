@@ -587,16 +587,30 @@ The system shall be a web-based application, accessible through standard modern 
 * **(b)** Manual override rejected -- insufficient admin validation depth.
 * **(c)** Action blocked -- cannot override an identical active primary root admin profile.
 
-### 3.2 Non-Functional Requirements
+## 3.2 Non-Functional Requirements
 
-#### Performance Requirements
- 
+### Performance Requirements
+* **NFR-P1 (Response Time Bounds):** Static learning environments, landing zones, and subject tiles must initialize completely within 1.5 seconds. Core data operations (such as test score evaluations, analytical timeline updates, and metadata mutations) must process within 500ms.
+* **NFR-P2 (Concurrency Scalability):** The backend infrastructure must auto-scale resources to manage a baseline minimum concurrency threshold of 10,000 active students without session termination or tracking data degradation.
+* **NFR-P3 (Data Caching Layers):** Global static objects (such as NCTB curriculum parameters, multi-format exam configurations, and past historical questions) must utilize caching frameworks to reduce direct database structural reads.
 
-#### Safety Requirements
+---
 
+### Safety Requirements
+* **NFR-SA1 (Auto-Preservation Routine):** During active student examination executions, the platform must execute an automated asynchronous save routine every 30 seconds to safeguard user answers against sudden client hardware or network connection crashes.
+* **NFR-SA2 (Transactional Fallbacks):** Any disruption during sensitive database operations (such as payment processing or administrative question updates) must prompt an immediate state rollback to ensure zero data corruption occurs.
 
-#### Security Requirements
- 
+---
 
-#### Software Quality Attributes
+### Security Requirements
+* **NFR-SE1 (Credential Protection):** All student, teacher, and administrator passwords must be cryptographically secured utilizing standard Argon2id or bcrypt hashing schemes. All data in transit must require TLS 1.3 encapsulation, and internal storage volumes must employ AES-256 encryption at rest.
+* **NFR-SE2 (Token Authorization Checks):** Every API endpoint route must validate session tokens and match role permission claims dynamically on every incoming request block to prevent security bypasses.
+* **NFR-SE3 (Rate Throttling Control):** Public-facing entry routes (such as registration and login API nodes) must restrict input activity to a maximum limit of 5 entries per minute per unique client identifier to mitigate automated script attacks.
+
+---
+
+### Software Quality Attributes
+* **NFR-Q1 (Application Availability):** The application architecture must target a 99.9% uptime metric over any given calendar month, excluding announced system upgrades scheduled during low-traffic hours.
+* **NFR-Q2 (Maintainability Boundaries):** The system configuration must decouple core subscription verification logic from specific payment processing integrations, allowing engineering teams to change payment providers without modifying the underlying entitlement mechanics.
+* **NFR-Q3 (Cross-Browser Layout Consistency):** The front-end user interface must be fully responsive, ensuring layout compatibility and feature access parity across current versions of Chromium, Apple Safari, and Mozilla Firefox web browsers.
  
