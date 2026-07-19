@@ -528,6 +528,64 @@ The system shall be a web-based application, accessible through standard modern 
 
 ---
 
+## Module 11: Admin Operations & System Control
+
+### SRS-11.1 Dynamic Plan & Features Control
+ **User Story:** As an Admin, I want an administrative panel to create, modify, and adjust subscription plan tiers, prices, and entitlement rules, so that commercial structures can adapt dynamically without code rewrites.
+
+### Success Criteria
+* **(a)** Provides a secure admin dashboard form allowing operations to inject pricing tiers, plan descriptions, and toggle functional entitlement parameters.
+* **(b)** Validates configurations to reject negative prices or empty identifiers.
+* **(c)** Applies pricing mutations to transactions instantly upon submission.
+
+### Failure Messages
+* **(a)** Price cannot be a negative value.
+* **(b)** Dynamic configurations update failed to commit.
+* **(c)** System error -- dynamic gating configuration failed to save.
+
+---
+
+### SRS-11.2 Question Ingestion Metadata Matrix
+ **User Story:** As a System Administrator, I need an attribute selection system for each question in the question ingestion window so that I can input questions very specifically.
+
+### Success Criteria
+* **(a)** The question ingestion wizard provides mandatory structural dropdown selection nodes for Class Name and Exam Structural Type (e.g., MCQ, CQ, Admission Type).
+* **(b)** The form provides a dynamic tag-injection entry module allowing administrators to attach highly contextual parameters (e.g., target tracking tokens like "HSC 2026", "JU 2024", "BUET 2025").
+* **(c)** System blocks submission blocks and logs entries if core parameters (Class, Structure, Answer Validation Scheme) remain empty during execution.
+
+### Failure Messages
+* **(a)** Ingestion rejected -- missing mandatory Class Name or Exam Type assignment.
+* **(b)** Tag entry contains characters that violate database validation parameters.
+* **(c)** Question missing definitive answer key specification.
+
+---
+
+### SRS-11.3 Multi-Format Structural Schema Configuration Engine
+ **User Story:** As a System Administrator, I need an exam format uploading system so that I can input exam formatting for individual classes or exams.
+
+### Success Criteria
+* **(a)** Administrator dashboard exposes a dynamic template configuration panel to specify rules for structural question formats (e.g., standard MCQ tracking negative marking parameters, conventional Written/CQ systems requiring grading sheets, or Admission Test patterns involving custom mark weights).
+* **(b)** Allows administrators to map customized scoring criteria matrices directly to explicit class levels or external institutional testing targets.
+* **(c)** Persists configuration blueprints in system parameters to allow runtime execution blocks to consume them instantly.
+
+### Failure Messages
+* **(a)** Invalid structural layout configuration matrix schema details.
+* **(b)** Format mapping mismatch -- target configuration conflicts with an active class dependency.
+
+---
+
+### SRS-11.4 System Control & Audit Ledger
+ **User Story:** As an Admin, I want to view system logs and possess structural override privileges across user accounts, so that I can maintain operational safety and audit platform behavior.
+
+### Success Criteria
+* **(a)** Admin console lists an immutable system log tracking structural mutations: plan changes, question deletions, manual subscription updates, and role modifications.
+* **(b)** Allows admins to search, audit, and manually update user subscription flags or trigger a safe termination on any stuck active exam session.
+* **(c)** Any global master switch action (e.g., putting the portal into maintenance mode) requires clear re-confirmation before applying.
+
+### Failure Messages
+* **(a)** Audit trail query failure -- access restricted.
+* **(b)** Manual override rejected -- insufficient admin validation depth.
+* **(c)** Action blocked -- cannot override an identical active primary root admin profile.
 
 ### 3.2 Non-Functional Requirements
 
