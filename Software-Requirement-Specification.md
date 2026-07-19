@@ -483,6 +483,52 @@ The system shall be a web-based application, accessible through standard modern 
 * **(b)** Selected exam record not found.
 * **(c)** Access denied -- you have not attempted this exam session.
 
+---
+
+## Module 10: Daily Random Challenge & Global Metrics
+
+### SRS-10.1 Daily Challenge Engine
+ **User Story:** As a Student, I want to access a single, daily updated random exam composed of questions matching my class level, so that I can build a consistent daily testing habit.
+
+### Success Criteria
+* **(a)** The system auto-generates a fixed-length exam at 00:00 UTC daily, selecting random question arrays mapped to the active class level.
+* **(b)** Limits student profiles to exactly one scored submission entry every calendar day.
+* **(c)** Attempts to re-enter a completed challenge route the user directly to the daily challenge results interface.
+
+### Failure Messages
+* **(a)** Today's challenge is under construction. Try again shortly.
+* **(b)** You have already completed today's Daily Challenge.
+* **(c)** System error -- failed to assemble daily questions.
+
+---
+
+### SRS-10.2 Live Participation & Engagement Metrics
+ **User Story:** As a Student, I want to view a real-time live ticker showing how many peers are currently taking or have completed today's challenge, so that I feel motivated by global community engagement.
+
+### Success Criteria
+* **(a)** Displays a visible counter panel indicating the exact live count of students within the active class tier who have successfully submitted today's test.
+* **(b)** Updates counter metrics asynchronously without creating transactional pipeline lag.
+
+### Failure Messages
+* **(a)** Live metrics stream temporarily unavailable.
+* **(b)** Failed to refresh global metrics ticker.
+
+---
+
+### SRS-10.3 Historical Daily Leaderboard
+ **User Story:** As a Student, I want to review my history in the daily random challenges along with a leaderboard of top performers, so that I can monitor my competitive rank over time.
+
+### Success Criteria
+* **(a)** Compiles a daily scoreboard ranking users based on a combined score percentage and rapid execution completion speed algorithm.
+* **(b)** Respects individual privacy flags by completely anonymizing records if the student toggles visibility to hidden status.
+
+### Failure Messages
+* **(a)** Unable to retrieve leaderboard data.
+* **(b)** Daily historical records failed to load.
+
+---
+
+
 ### 3.2 Non-Functional Requirements
 
 #### Performance Requirements
