@@ -436,6 +436,53 @@ The system shall be a web-based application, accessible through standard modern 
 * **(c)** Access denied.
 * **(d)** Unable to verify your permissions. Please try again.
 ---
+
+
+## Module 9: Performance Dashboard & Analytics
+
+### SRS-9.1 Consolidated High-Level Statistics
+ **User Story:** As a Student, I want to view a summarized card deck of my overall test statistics on my dashboard, so that I can instantly grasp my high-level performance metrics.
+
+### Success Criteria
+* **(a)** The system computes and displays aggregate metrics: total exams taken, overall average score percentage, total active testing hours, and exam completion rate.
+* **(b)** Dynamic calculations automatically exclude unsubmitted or active testing sessions.
+* **(c)** The interface updates dynamically following a newly submitted exam evaluation without manual page reloads.
+
+### Failure Messages
+* **(a)** Unable to load aggregate statistics data.
+* **(b)** Data synchronization delay -- metrics may be temporarily out of date.
+* **(c)** System error -- dashboard metric calculation failed.
+
+---
+
+### SRS-9.2 Comparative Longitudinal Graphing
+ **User Story:** As a User, I need a self-comparison graph so that I can compare myself with the average and the best, tracking when I was closest or farthest from them.
+
+### Success Criteria
+* **(a)** When a user navigates to their dashboard and scrolls to the graph section, the system renders an interactive multi-line chart tracking performance scores across time.
+* **(b)** The chart displays three distinct visual lines: one showing the user's individual score across chronological exams, another showing the rolling statistical average score of all platform peers within that class level, and the final line showing the absolute top (best) score recorded.
+* **(c)** Hovering over data points displays contextual tooltips revealing the explicit score gaps between the user, the average, and the best mark to easily identify proximity trends.
+
+### Failure Messages
+* **(a)** Failed to render longitudinal comparison graph components.
+* **(b)** Peer trend synchronization timeout.
+* **(c)** Graphing module failed to render -- please check browser compatibility.
+
+---
+
+### SRS-9.3 Cross-Sectional Exam-Wise Comparison
+ **User Story:** As a User, I need a comparison marks section so that I can compare myself with others for that specific exam.
+
+### Success Criteria
+* **(a)** When a user accesses their dashboard and clicks on the dedicated "Exam-Wise Comparison" tab, the system renders an active exam selection menu.
+* **(b)** Selecting a specific exam instance populates a layout showing exactly three marks: the user's own earned mark, the average mark achieved by all test-takers for that exact exam, and the best mark recorded in the system for that specific exam.
+* **(c)** The interface dynamically applies visual indicators if the user's score matches or exceeds the average benchmark.
+
+### Failure Messages
+* **(a)** Unable to process exam-wise comparison data metrics.
+* **(b)** Selected exam record not found.
+* **(c)** Access denied -- you have not attempted this exam session.
+
 ### 3.2 Non-Functional Requirements
 
 #### Performance Requirements
