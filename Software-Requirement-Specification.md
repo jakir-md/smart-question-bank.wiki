@@ -455,7 +455,7 @@ The system shall be a web-based application, accessible through standard modern 
 
 ---
 
-### SRS-9.2 Comparative Longitudinal Graphing
+### SRS-9.2 Comparative Graphing
  **User Story:** As a User, I need a self-comparison graph so that I can compare myself with the average and the best, tracking when I was closest or farthest from them.
 
 ### Success Criteria
@@ -470,7 +470,7 @@ The system shall be a web-based application, accessible through standard modern 
 
 ---
 
-### SRS-9.3 Cross-Sectional Exam-Wise Comparison
+### SRS-9.3 Exam-Wise Comparison
  **User Story:** As a User, I need a comparison marks section so that I can compare myself with others for that specific exam.
 
 ### Success Criteria
