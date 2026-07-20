@@ -440,7 +440,7 @@ The system shall be a web-based application, accessible through standard modern 
 
 ## Module 9: Performance Dashboard & Analytics
 
-### SRS-9.1 Consolidated High-Level Statistics
+### SRS-9.1 High-Level Statistics
  **User Story:** As a Student, I want to view a summarized card deck of my overall test statistics on my dashboard, so that I can instantly grasp my high-level performance metrics.
 
 ### Success Criteria
