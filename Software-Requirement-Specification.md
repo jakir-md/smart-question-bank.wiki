@@ -507,131 +507,170 @@ As an admin, I want to manage plans from the admin panel.
 * **(b)** Unable to open the selected subject.
 * **(c)** System error -- unable to load subject.
 
-
-### SRS-5.4 Question Bank Navigation
- **User Story:** As a Student, Teacher, or Moderator, I want to open a subject's Question Bank seamlessly from the homepage without re-authenticating.
-
-### Success Criteria
-* **(a)** Redirects the user to the correct Question Bank without requiring an additional login.
-* **(b)** Displays the active subject name on the Question Bank page.
-* **(c)** Filters and displays only questions mapped to the selected subject.
-
-### Failure Messages
-* **(a)** Question Bank not found.
-* **(b)** Unable to load Question Bank.
-* **(c)** Access denied.
-* **(d)** System error -- unable to retrieve questions.
-
-
-### SRS-5.5 Curriculum-Based Subject Filtering
- **User Story:** As a Student, Teacher, or Moderator, I want subjects strictly filtered by the selected class level so that I do not see curriculum data from other classes.
-
-### Success Criteria
-* **(a)** Fetches and shows subjects mapped to the active class, excluding all other levels.
-* **(b)** Uses the admin's NCTB curriculum configuration for exact mappings.
-* **(c)** Applies newly updated admin curriculum changes immediately upon session refresh.
-
-### Failure Messages
-* **(a)** No curriculum configuration found.
-* **(b)** No subjects available for this curriculum.
-* **(c)** Unable to retrieve curriculum information.
-* **(d)** System error -- please try again later.
-
-
-### SRS-5.6 Display Subject Availability
- **User Story:** As a Student, Teacher, or Moderator, I want to see if a subject has active learning materials so I know which question banks are ready to use.
-
-### Success Criteria
-* **(a)** Renders subjects with populated question banks as active and accessible.
-* **(b)** Labels unpopulated subjects as "Coming Soon" and blocks access unless overridden by an admin.
-* **(c)** Updates availability status dynamically when new question banks are published.
-
-### Failure Messages
-* **(a)** No questions are available for this subject.
-* **(b)** Question Bank is under preparation.
-* **(c)** Unable to retrieve question availability.
-* **(d)** System error -- please try again.
-
-### SRS-5.7 Homepage Loading and Refresh
- **User Story:** As a Student, Teacher, or Moderator, I want the homepage to load fast and synchronize class transitions instantly to avoid navigation delays.
-
-### Success Criteria
-* **(a)** Loads the homepage and retrieves subject configurations within standard system timeout limits.
-* **(b)** Triggers a smooth layout refresh immediately following a class level change.
-* **(c)** Keeps session-state data synchronized between the class level and the subject list.
-
-### Failure Messages
-* **(a)** Homepage failed to load.
-* **(b)** Unable to retrieve subject information.
-* **(c)** Connection lost. Please refresh the page.
-* **(d)** System error -- homepage is temporarily unavailable.
-
 ## Module 6: Examination Evaluation & Marks Submission
+# SRS-6.1 Administrator Creates Examination
 
-### SRS-6.1 Configure Exam Evaluation Period
- **User Story:** As an Examination Administrator, I want to set the evaluation period for each examination and subject, so that teachers can assess students' answer scripts within the scheduled time set by the institution.
+**User Story:**  
+As an Administrator, I want to create an examination by setting the exam title, schedule, duration, questions, correct answers, and explanations, so that students can take the examination online.
 
-### Success Criteria
-* **(a)** Allows the administrator to select an examination (e.g., First Term, Half-Yearly, Annual, SSC/HSC Test) and its corresponding subject.
-* **(b)** Captures the specific evaluation start date and end date.
-* **(c)** Validates that the end date is strictly later than the start date before saving the configuration.
-* **(d)** Restricts script evaluation access for assigned teachers exclusively to this configured active period.
+## Success Criteria
 
-### Failure Messages
-* **(a)** The evaluation end date must be later than the start date.
-* **(b)** An evaluation period has already been configured for this examination.
-* **(c)** Please complete all required information.
-* **(d)** Unable to save the evaluation schedule. Please try again.
+- (a) The administrator can create a new examination with a unique title.
+- (b) The administrator can set the examination date, start time, end time, and duration.
+- (c) The administrator can add, edit, or delete questions.
+- (d) The administrator can assign the correct answer and explanation for every question.
+- (e) The examination is successfully saved and published.
 
+## Failure: Display Message
 
-### SRS-6.2 Restrict Evaluation Outside Scheduled Period
- **User Story:** As a Teacher, I want to evaluate answer scripts only during the scheduled evaluation period, so that the examination process follows the institution's academic calendar.
+- (a) "Examination title already exists."
+- (b) "Please complete all required fields."
+- (c) "Invalid examination schedule."
+- (d) "Unable to save examination."
+- (e) "System error -- please try again later."
 
-### Success Criteria
-* **(a)** System validates current system time against the configured evaluation period on every access attempt.
-* **(b)** Blocks script entry and marks modification if the evaluation period is inactive (not started or expired).
-* **(c)** Displays a contextual informational message when access is restricted due to timing constraints.
-
-### Failure Messages
-* **(a)** The evaluation period has not started yet.
-* **(b)** The evaluation period has ended.
-* **(c)** You are not assigned to evaluate this subject.
-* **(d)** Unable to verify the evaluation schedule. Please try again.
-
-
-### SRS-6.3 Submit Student Evaluation
- **User Story:** As a Teacher, I want to submit students' marks after completing the evaluation, so that the examination results are stored accurately and can be included in the final result.
-
-### Success Criteria
-* **(a)** Enforces input constraints ensuring entered marks are non-negative and do not exceed the subject's maximum mark ceiling.
-* **(b)** Commits completed marks successfully to the secure examination record database.
-* **(c)** Dynamically computes and updates the student's total marks, GPA, and letter grade per institutional rules upon submission.
-* **(d)** Automatically logs full audit metadata including submission timestamp and evaluator credentials.
-
-### Failure Messages
-* **(a)** Marks cannot exceed the full marks.
-* **(b)** Marks cannot be negative.
-* **(c)** Please enter all required marks before submitting.
-* **(d)** Unable to save the evaluation. Please try again.
-* **(e)** An error occurred while calculating the student's result.
-
-
-### SRS-6.4 Access Assigned Answer Scripts
- **User Story:** As a Teacher, I want to access only the subjects and answer scripts assigned to me, so that I can evaluate the correct students' examinations.
-
-### Success Criteria
-* **(a)** Filters the evaluation interface to show only examinations, subjects, and student rosters explicitly assigned to the logged-in teacher by the admin.
-* **(b)** Blocks access to unauthorized class or subject panels.
-* **(c)** Tracks all marks entry and viewing sessions within an immutable examination audit log.
-
-### Failure Messages
-* **(a)** You are not authorized to evaluate this subject.
-* **(b)** Your session has expired. Please log in again.
-* **(c)** Access denied.
-* **(d)** Unable to verify your permissions. Please try again.
 ---
 
+# SRS-6.2 Student Takes Examination
 
+**User Story:**  
+As a Student, I want to participate in an online examination within the allotted time, so that I can complete my assessment.
+
+## Success Criteria
+
+- (a) The student can access only active examinations.
+- (b) The examination starts only during the scheduled time.
+- (c) The student can answer all questions and navigate between them.
+- (d) The remaining examination time is displayed throughout the session.
+- (e) The student can submit the examination before the time expires.
+
+## Failure: Display Message
+
+- (a) "This examination is not available."
+- (b) "The examination has not started yet."
+- (c) "The examination has already ended."
+- (d) "Unable to load examination."
+- (e) "System error -- please try again."
+
+---
+
+# SRS-6.3 Automatic Examination Submission
+
+**User Story:**  
+As a Student, I want my examination to be submitted automatically when the examination time expires, so that I do not lose my completed answers.
+
+## Success Criteria
+
+- (a) The system automatically submits the examination when the timer reaches zero.
+- (b) All saved answers are recorded.
+- (c) The student receives a confirmation that the examination has been submitted.
+- (d) The examination cannot be reopened after submission.
+
+## Failure: Display Message
+
+- (a) "Submission failed. Please contact the administrator."
+- (b) "Unable to save your answers."
+- (c) "System error -- automatic submission failed."
+
+---
+
+# SRS-6.4 Automatic Evaluation
+
+**User Story:**  
+As a Student, I want my answers to be evaluated automatically after submission, so that I can receive my results immediately.
+
+## Success Criteria
+
+- (a) The system compares each submitted answer with the correct answer.
+- (b) The system calculates the marks automatically.
+- (c) The total score and percentage are generated.
+- (d) The final result is stored in the database.
+
+## Failure: Display Message
+
+- (a) "Unable to evaluate the examination."
+- (b) "Marks calculation failed."
+- (c) "System error -- please try again later."
+
+---
+
+# SRS-6.5 Automatic Marks Submission
+
+**User Story:**  
+As an Administrator, I want the system to automatically submit students' marks after evaluation, so that manual mark entry is unnecessary.
+
+## Success Criteria
+
+- (a) The system automatically stores the student's marks.
+- (b) The result is immediately available after evaluation.
+- (c) The administrator can view all submitted marks.
+- (d) Duplicate mark submissions are prevented.
+
+## Failure: Display Message
+
+- (a) "Unable to submit marks."
+- (b) "Duplicate result detected."
+- (c) "System error -- marks submission failed."
+
+---
+
+# SRS-6.6 Student Views Results
+
+**User Story:**  
+As a Student, I want to view my examination results immediately after submission, so that I can know my performance.
+
+## Success Criteria
+
+- (a) The student can view the total marks.
+- (b) The student can view the obtained score and percentage.
+- (c) The examination status is displayed as Pass or Fail (if applicable).
+- (d) The result is available immediately after evaluation.
+
+## Failure: Display Message
+
+- (a) "Results are not available."
+- (b) "Unable to retrieve examination results."
+- (c) "System error -- please try again."
+
+---
+
+# SRS-6.7 Review Incorrect Answers
+
+**User Story:**  
+As a Student, I want to review my incorrect answers after completing the examination, so that I can learn from my mistakes.
+
+## Success Criteria
+
+- (a) The system highlights all incorrectly answered questions.
+- (b) The correct answer is displayed.
+- (c) The student's submitted answer is displayed.
+- (d) The student can review all incorrect answers after completing the examination.
+
+## Failure: Display Message
+
+- (a) "Incorrect answer review is unavailable."
+- (b) "Unable to load answer review."
+- (c) "System error -- please try again."
+
+---
+
+# SRS-6.8 Administrator Views Student Results
+
+**User Story:**  
+As an Administrator, I want to view all students' examination results, so that I can monitor their performance.
+
+## Success Criteria
+
+- (a) The administrator can view all examination results.
+- (b) Results include student name, examination, marks, and percentage.
+- (c) Results can be searched and filtered.
+- (d) Results can be exported for reporting purposes.
+
+## Failure: Display Message
+
+- (a) "No examination results found."
+- (b) "Unable to retrieve results."
+- (c) "System error -- please try again."
 ## Module 9: Performance Dashboard & Analytics
 
 ### SRS-9.1 High-Level Statistics
