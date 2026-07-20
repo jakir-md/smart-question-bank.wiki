@@ -290,29 +290,9 @@ As a newly registered Student, Teacher, or Moderator, I want to fill out an onbo
 
 ---
 
-#### FR-3.2: Field Validation
 
-**User Story:**
-As a user, I want my inputs validated so only accurate and complete data is saved.
 
-**Success Criteria:**
-- All fields are required.
-- Age must be between 5 and 100.
-- Phone must be 11 digits starting with 01.
-- Phone must be unique across all users.
-- Validation runs on client side (instant feedback).
-- Validation runs on server side (before saving).
-
-**Failure Messages:**
-- "Please fill in all required fields."
-- "Age must be between 5 and 100."
-- "Phone number is invalid. Must be 11 digits starting with 01."
-- "This phone number is already registered."
-- "System error. Please try again."
-
----
-
-#### FR-3.3: Skip Onboarding for Existing Users
+#### FR-3.2: Skip Onboarding for Existing Users
 
 **User Story:**
 As a returning user, I want to skip the onboarding form if I already completed it.
@@ -329,7 +309,7 @@ As a returning user, I want to skip the onboarding form if I already completed i
 
 ---
 
-#### FR-3.4: Save Data to Profile
+#### FR-3.3: Save Data to Profile
 
 **User Story:**
 As a user, I want my onboarding data saved to my profile.
@@ -346,7 +326,7 @@ As a user, I want my onboarding data saved to my profile.
 
 ---
 
-#### FR-3.5: Role-Based Redirection
+#### FR-3.4: Role-Based Redirection
 
 **User Story:**
 As a user, I want to go to my role-specific dashboard after onboarding.
@@ -364,28 +344,6 @@ As a user, I want to go to my role-specific dashboard after onboarding.
 
 ---
 
-#### FR-3.6: Database Schema
-
-**User Story:**
-As an admin, I want onboarding data stored properly in the database.
-
-**Success Criteria:**
-- Users table has these columns:
-  - name (string, required)
-  - age (integer, 5-100)
-  - class_level (string, required)
-  - role (string, required)
-  - phone (string, unique, required)
-  - is_onboarded (boolean, default false)
-- Phone column has unique constraint.
-- Schema changes applied through migrations.
-
-**Failure Messages:**
-- "Unable to write to database."
-- "Duplicate phone number detected."
-- "System error."
-
----
 
 ### MODULE 4: PLAN ACTIVATION & AUTO DEACTIVATION
 
@@ -394,8 +352,7 @@ As an admin, I want onboarding data stored properly in the database.
 #### FR-4.1: Plan Purchase via Payment Gateway
 
 **User Story:**
-As a user, I want to purchase a plan through SSLCommerz or Stripe.
-
+As a user, I want to purchase a plan through SSLCommerz.
 **Success Criteria:**
 - System integrates SSLCommerz and Stripe.
 - Plans and prices are shown clearly.
