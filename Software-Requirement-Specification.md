@@ -267,6 +267,294 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "System error -- please try again later."
 ---
 
+MODULE 3: USER ONBOARDING
+FR-3.1: Onboarding Form Display
+User Story:
+As a newly registered Student, Teacher, or Moderator, I want to fill out an onboarding form so the system can create a complete profile for me.
+
+Success Criteria:
+
+System displays an onboarding form after first login.
+
+Form fields include: Name, Age, Class Level, Role, Phone.
+
+All fields are clearly labeled.
+
+Class Level dropdown shows NCTB curriculum values.
+
+Role field shows: Student, Teacher, Moderator.
+
+Form is mobile-responsive.
+
+Failure Messages:
+
+"Unable to load onboarding form. Please try again."
+
+"System error. Please try again later."
+
+FR-3.2: Field Validation
+User Story:
+As a user, I want my inputs validated so only accurate and complete data is saved.
+
+Success Criteria:
+
+All fields are required.
+
+Age must be between 5 and 100.
+
+Phone must be 11 digits starting with 01.
+
+Phone must be unique across all users.
+
+Validation runs on client side (instant feedback).
+
+Validation runs on server side (before saving).
+
+Failure Messages:
+
+"Please fill in all required fields."
+
+"Age must be between 5 and 100."
+
+"Phone number is invalid. Must be 11 digits starting with 01."
+
+"This phone number is already registered."
+
+"System error. Please try again."
+
+FR-3.3: Skip Onboarding for Existing Users
+User Story:
+As a returning user, I want to skip the onboarding form if I already completed it.
+
+Success Criteria:
+
+System checks is_onboarded flag on every login.
+
+If true, skip form and redirect to dashboard.
+
+If false, show onboarding form.
+
+Flag becomes true after successful submission.
+
+Failure Messages:
+
+"Unable to verify onboarding status. Please try again."
+
+"System error. Please contact support."
+
+FR-3.4: Save Data to Profile
+User Story:
+As a user, I want my onboarding data saved to my profile.
+
+Success Criteria:
+
+All fields saved to users table.
+
+Save operation is atomic (all or nothing).
+
+is_onboarded set to true after save.
+
+Data is immediately visible in profile.
+
+Failure Messages:
+
+"Unable to save your information. Please try again."
+
+"Database error. Please contact support."
+
+FR-3.5: Role-Based Redirection
+User Story:
+As a user, I want to go to my role-specific dashboard after onboarding.
+
+Success Criteria:
+
+Student → /student/dashboard
+
+Teacher → /teacher/dashboard
+
+Moderator → /moderator/panel
+
+Redirection happens automatically.
+
+Welcome message is shown on dashboard.
+
+Failure Messages:
+
+"Unable to determine your dashboard. Contact support."
+
+"Redirection failed. Please try again."
+
+FR-3.6: Database Schema
+User Story:
+As an admin, I want onboarding data stored properly in the database.
+
+Success Criteria:
+
+Users table has these columns:
+
+name (string, required)
+
+age (integer, 5-100)
+
+class_level (string, required)
+
+role (string, required)
+
+phone (string, unique, required)
+
+is_onboarded (boolean, default false)
+
+Phone column has unique constraint.
+
+Schema changes applied through migrations.
+
+Failure Messages:
+
+"Unable to write to database."
+
+"Duplicate phone number detected."
+
+"System error."
+
+MODULE 4: PLAN ACTIVATION & AUTO DEACTIVATION
+FR-4.1: Plan Purchase via Payment Gateway
+User Story:
+As a user, I want to purchase a plan through SSLCommerz or Stripe.
+
+Success Criteria:
+
+System integrates SSLCommerz and Stripe.
+
+Plans and prices are shown clearly.
+
+User redirects to payment gateway.
+
+Payment status returns via callback and webhook.
+
+Payment session expires after 15 minutes.
+
+Failure Messages:
+
+"Unable to initiate payment. Try again."
+
+"Payment declined."
+
+"Payment session expired."
+
+"Gateway unavailable."
+
+FR-4.2: Plan Activation After Payment
+User Story:
+As a user, I want my plan activated immediately after payment.
+
+Success Criteria:
+
+System activates plan upon payment confirmation.
+
+Activation happens within 5 seconds.
+
+User gains access to paid features.
+
+Notification shown on dashboard.
+
+Failure Messages:
+
+"Payment succeeded but activation failed. Contact support."
+
+"Unable to confirm payment status."
+
+"System error during activation."
+
+FR-4.3: Store Start Date & Due Date
+User Story:
+As a system, I want plan start and due dates stored.
+
+Success Criteria:
+
+start_date = current time on activation.
+
+due_date = start_date + plan duration.
+
+Both stored in user_plans table.
+
+Duration stored in days.
+
+Failure Messages:
+
+"Unable to save plan dates."
+
+"System error calculating due date."
+
+FR-4.4: Auto Deactivation Using Cron Job
+User Story:
+As a system, I want expired plans deactivated automatically.
+
+Success Criteria:
+
+Cron job runs every hour.
+
+Checks all active plans.
+
+If due_date < NOW(), status changes to 'expired'.
+
+Deactivation is logged in audit logs.
+
+Failure Messages:
+
+"Cron job failed. Check logs."
+
+"Unable to update plan status."
+
+"Deactivation process failed."
+
+FR-4.5: Show Plan Status on Dashboard
+User Story:
+As a user, I want to see my plan status and expiration date.
+
+Success Criteria:
+
+Dashboard shows: plan name, status, expiration date.
+
+Status updates automatically.
+
+Expiring soon (7 days left) is highlighted.
+
+Information matches database.
+
+Failure Messages:
+
+"Unable to load plan status."
+
+"Plan information unavailable."
+
+"System error. Please refresh."
+
+FR-4.6: Admin Plan Management
+User Story:
+As an admin, I want to manage plans from the admin panel.
+
+Success Criteria:
+
+Admin panel has Plan Management section.
+
+Can create, edit, disable plans.
+
+Configure price, duration, and features.
+
+Changes take effect immediately.
+
+Only admins can access.
+
+Failure Messages:
+
+"Unable to save plan changes."
+
+"You are not authorized."
+
+"System error. Try again."
+
+
+
  ## Module 5: Homepage & Subject Navigation
 
 ### SRS-5.1 Homepage – Class-Based Subject Display
