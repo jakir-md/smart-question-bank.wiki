@@ -437,11 +437,8 @@ function calculateArea(width, height) {
 ### Step 1: Install ESLint
 
 ```bash
-# Using Yarn (recommended)
-yarn add eslint --dev
-
-# Using npm
-npm install eslint --save-dev
+# Using pnpm
+pnpm install eslint --save-dev
 ```
 
 ---
@@ -449,10 +446,7 @@ npm install eslint --save-dev
 ### Step 2: Initialize ESLint
 
 ```bash
-# Using Yarn
-yarn run eslint --init
-
-# Using npm
+# Using pnpm
 npx eslint --init
 ```
 
@@ -525,10 +519,10 @@ export default [
 
 ```bash
 # Check for errors
-yarn lint
+pnpm lint
 
 # Auto-fix errors
-yarn lint:fix
+pnpm lint:fix
 ```
 
 ---
@@ -538,7 +532,7 @@ yarn lint:fix
 ### Step 1: Install ESLint Extension
 
 1. Open VS Code
-2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (Mac)
+2. Press `Ctrl+Shift+X` (Windows/Linux)
 3. Search for "ESLint"
 4. Install the official ESLint extension by Microsoft
 
