@@ -11,7 +11,7 @@
 ## Decisions Made
 
 * Decided to use **JavaScript** as the primary programming language for the Smart Question Bank project.
-* Agreed to use **JSDoc** as the standard documentation format for documenting the codebase, including functions, classes, and modules.
+* Agreed to use **TypeDoc** as the standard documentation format for documenting the codebase, including functions, classes, and modules.
 * Confirmed that all team members will follow the JSDoc documentation standard to maintain consistent, readable, and maintainable code throughout the project.
 
 ## General Discussion
@@ -30,4 +30,3 @@
 ## Next Meeting
 
 * Review the completed SRS draft.
-* Discuss the system use case diagram and initial system design.
