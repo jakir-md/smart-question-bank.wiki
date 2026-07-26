@@ -1,5 +1,5 @@
 ## Authors 
-MD. Mehedi Hasan, MD. Jakir Hossain , MD.Abtahi Abid , MD. Rakibul Islam , Nusaiba, Mahin  
+MD. Mehedi Hasan
 
 <img src="https://github.com/user-attachments/assets/592ba78b-6cd4-43fc-ae4f-fb0c10fde005" alt="dfd_project_swe-clean" width="500"/>
 
