@@ -3,11 +3,11 @@ MD. Mehedi Hasan, MD. Jakir Hossain , MD.Abtahi Abid , MD. Rakibul Islam , Nusai
 
 <img src="https://github.com/user-attachments/assets/592ba78b-6cd4-43fc-ae4f-fb0c10fde005" alt="dfd_project_swe-clean" width="500"/>
 
-### Figure: Data Flow Diagram Using Software Tool
+### Figure: Level 1 Data Flow Diagram Using Software Tool
 
 <img src="https://github.com/user-attachments/assets/3febc560-8cb4-4f6f-a633-264398f99ca1" alt="dfd_image_output" width="500"/>
 
-### Figure: Hand-drawn Data Flow Diagram
+### Figure: Level 1 Hand-drawn Data Flow Diagram
 
 
 ## Description 
