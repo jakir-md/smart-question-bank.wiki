@@ -62,8 +62,8 @@ The system shall be a web-based application, accessible through standard modern 
 
 ### Module 1: Authentication & Authorization
 
-### SRS-1.1 Registration
-**User Story:** As a new user, I want to register an account with my role-appropriate details, so that I can access SmartQuestionBank according to my role (Admin, Teacher, or Student).
+### FR-1.1 Registration
+**User Story:** As a new user, I want to register an account with my role-appropriate details, so that I can access SmartQuestionBank according to my role (Admin or Student).
 
 **Success Criteria:**
  - (a) The registration form validates all required fields (name, email, password, role) before submission.
@@ -77,21 +77,8 @@ The system shall be a web-based application, accessible through standard modern 
 - (c) "Verification failed -- please try again."
 - (d) "System error -- unable to complete registration."
 
-### SRS-1.2 Login and Lockout
-**User Story:** As a registered user, I want to log in securely and have my account temporarily locked after repeated failed attempts, so that my account is protected against brute-force attacks.
-
-**Success Criteria:**
-- (a) Valid credentials grant access to the role-specific dashboard.
-- (b) After a defined number of consecutive failed login attempts, the account is temporarily locked.
-- (c) The user is notified of the remaining attempts before lockout occurs.
-- (d) A lockout notification (with unlock time or recovery option) is shown once locked.
-
-**Failure:** Display message
-- (a) "Incorrect email or password."
-- (b) "Account temporarily locked due to multiple failed attempts. Try again after [time]."
-- (c) "System error -- unable to process login."
-
-### SRS-1.3 Forgot Password and Recovery
+ 
+### FR-1.2 Forgot Password and Recovery
 **User Story:** As a user, I want to reset my forgotten password through a secure recovery process, so that I can regain access to my account without compromising its security.
 
 **Success Criteria:**
@@ -106,20 +93,9 @@ The system shall be a web-based application, accessible through standard modern 
 - (c) "Password does not meet security requirements."
 - (d) "System error -- unable to reset password."
 
-### SRS-1.4 Setup Verification (Inactivity)
-**User Story:** As a user, I want my session to require re-verification after a period of inactivity, so that an idle, unattended session cannot be misused by someone else.
+ 
 
-**Success Criteria:**
-- (a) After a defined period of inactivity, the session is automatically locked or logged out.
-- (b) The user is prompted to re-authenticate to resume the session.
-- (c) Any unsaved work is preserved where possible before the session locks.
-
-**Failure:** Display message
-- (a) "Session expired due to inactivity. Please log in again."
-- (b) "Re-authentication failed."
-- (c) "System error -- unable to verify session."
-
-### SRS-1.5 Setup Verification (New Device)
+### FR-1.3 Setup Verification (New Device)
 **User Story:** As a user, I want to verify my identity when logging in from a new or unrecognized device, so that my account stays protected even if my password is compromised.
 
 **Success Criteria:**
@@ -133,7 +109,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "Verification code expired or incorrect."
 - (c) "System error -- unable to verify device."
 
-### SRS-1.6 Admin Mandatory 2FA
+### FR-1.4 Admin Mandatory 2FA
 **User Story:** As an Admin, I want to be required to use two-factor authentication (2FA) to log in, so that administrative access to the system is protected by an additional security layer.
 
 **Success Criteria:**
@@ -146,36 +122,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "Invalid or expired 2FA code."
 - (c) "System error -- unable to verify 2FA."
 
-### SRS-1.7 View and Manage Session
-**User Story:** As a user, I want to view and manage all my active sessions across devices, so that I can detect and terminate any session I don't recognize.
-
-**Success Criteria:**
-- (a) The user can view a list of active sessions with device, location, and last-active time.
-- (b) The user can terminate any individual session remotely.
-- (c) The user can terminate all sessions except the current one with a single action.
-- (d) A confirmation message is shown after a session is terminated.
-
-**Failure:** Display message
-- (a) "Unable to load active sessions."
-- (b) "Failed to terminate session."
-- (c) "System error -- please try again later."
-
-### SRS-1.8 Exam Session and Access Protection During Active Test
-**User Story:** As a student taking an exam, I want my exam session to be continuously protected against interruptions, disconnects, and unauthorized access, so that my progress is never lost and the exam's integrity is maintained.
-
-**Success Criteria:**
-- (a) The system performs continuous, proactive auto-save of exam progress at short, regular intervals (not only on manual submission).
-- (b) If the connection drops or the browser/app crashes, the student can resume the exam from the last auto-saved state without data loss.
-- (c) Access to the exam is restricted to the enrolled, authenticated student only; concurrent logins to the same exam session are blocked.
-- (d) Any attempt to access exam content from an unauthorized session or after the exam window closes is denied and logged.
-
-**Failure:** Display message
-- (a) "Unable to save progress -- retrying automatically."
-- (b) "Session conflict detected -- this exam is already active on another device."
-- (c) "Exam access denied -- session expired or unauthorized."
-- (d) "System error -- please contact your exam committee."
-
-### SRS-1.9 Restricted Access by Role
+### FR-1.5 Restricted Access by Role
 **User Story:** As a system, I want to restrict access to features, pages, and data strictly according to the user's assigned role, so that users can only perform actions they are authorized for.
 
 **Success Criteria:**
@@ -192,7 +139,7 @@ The system shall be a web-based application, accessible through standard modern 
 
 ## Module 2: Subscription & Plan Management
 
-### SRS-2.1 Plan Display & Comparison
+### FR-2.1 Plan Display & Comparison
 **User Story:** As a user, I want to view and compare the available subscription plans side by side, so that I can choose the plan that best fits my needs.
 
 **Success Criteria:**
@@ -205,7 +152,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "Plan comparison unavailable."
 - (c) "System error -- please try again later."
 
-### SRS-2.2 Default Plan Auto-Assignment
+### FR-2.2 Default Plan Auto-Assignment
 **User Story:** As a new user, I want to be automatically assigned a default (free) plan upon registration, so that I can start using the system immediately without manual setup.
 
 **Success Criteria:**
@@ -216,7 +163,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (a) "Unable to assign default plan."
 - (b) "System error -- please contact support."
 
-### SRS-2.3 Feature Gating Engine
+### FR-2.3 Feature Gating Engine
 **User Story:** As a system, I want to restrict access to premium features based on the user's current plan, so that only entitled users can use paid features.
 
 **Success Criteria:**
@@ -229,7 +176,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "Unable to verify plan entitlement."
 - (c) "System error -- please try again later."
 
-### SRS-2.4 Plan Attribute Storage
+### FR-2.4 Plan Attribute Storage
 **User Story:** As a system, I want to store and manage plan attributes (limits, features, pricing) in a structured, centralized way, so that plan details can be updated and enforced consistently across the platform.
 
 **Success Criteria:**
@@ -242,7 +189,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (b) "Plan update failed."
 - (c) "System error -- please try again later."
 
-### SRS-2.5 Premium Content Lock Indicators
+### FR-2.5 Premium Content Lock Indicators
 **User Story:** As a user, I want to see a clear visual indicator on locked premium content, so that I understand which features require an upgrade before I try to use them.
 
 **Success Criteria:**
@@ -254,7 +201,7 @@ The system shall be a web-based application, accessible through standard modern 
 - (a) "Unable to determine content access status."
 - (b) "System error -- please try again later."
 
-### SRS-2.6 Upgrade Prompt / Nudge
+### FR-2.6 Upgrade Prompt / Nudge
 **User Story:** As a user on a free or lower-tier plan, I want to receive a contextual prompt when I try to access a premium feature, so that I am aware of the option to upgrade.
 
 **Success Criteria:**
