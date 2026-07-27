@@ -18,7 +18,7 @@ Unlike JSDoc, TSDoc leverages TypeScript's native type system, eliminating the n
 
 ## Prerequisites
 
-* Ensure you have [[Node.js](https://nodejs.org/)](https://nodejs.org/) and `npm` or `yarn` installed.
+* Ensure you have [[Node.js](https://nodejs.org/)](https://nodejs.org/) and `npm`  installed.
 * Your project should already have **TypeScript** set up (`tsconfig.json`).
 
 ## Installation Steps
@@ -168,8 +168,16 @@ When TypeDoc processes your TSDoc comments, it produces clean, categorized pages
 
 * **Functions:** Displaying argument descriptions, default values, return types, and markdown examples.
 * **Classes:** Showing hierarchy, properties, constructor arguments, and access control.
-* **Interfaces & Types:** Providing clean tabular summaries of properties, nested types, and optional flags.
 
+<img src="https://github.com/user-attachments/assets/2099b92d-c98f-48f7-b9d1-9df3431758e1" width="598" height="547" alt="VS Code Hover Documentation Example" />
+ 
+<img width="1026" height="915" alt="image" src="https://github.com/user-attachments/assets/500deb5b-e935-4579-b089-d179acc3336a" width="598" height="547" />
+
+<img width="1026" height="915" alt="image" src="https://github.com/user-attachments/assets/c00e5bc5-168a-4d9d-bff2-eed735ba4a9c" />
+
+
+
+* **Interfaces & Types:** Providing clean tabular summaries of properties, nested types, and optional flags.
 ---
 
 ## Pros and Cons of TSDoc
