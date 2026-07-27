@@ -1,18 +1,19 @@
 ## Authors 
 MD. Mehedi Hasan
 
-<img width="500" height="512" alt="level_0_dfd_BW" src="https://github.com/user-attachments/assets/c2a27674-2546-4622-a80e-dc7c81ffc202" />
+<img width="1000" height="1000" alt="level_0_dfd_BW" src="https://github.com/user-attachments/assets/c2a27674-2546-4622-a80e-dc7c81ffc202" />
 
 ### Figure: Level 0 Data Flow Diagram Using Software Tool
 
 
-<img width="500" height="917" alt="Level-01-DFD_from_visual" src="https://github.com/user-attachments/assets/0ceebf40-a40e-4b2a-836f-8becaffd8ea0" />
+
+<img width="1000" height="1000" alt="Level-01-DFD" src="https://github.com/user-attachments/assets/9072eae3-4442-4641-b3da-c32960f3ecbd" />
 
 
 ### Figure: Level 1 Data Flow Diagram Using Software Tool (visual Paradigm)  
 
 
-<img src="https://github.com/user-attachments/assets/3febc560-8cb4-4f6f-a633-264398f99ca1" alt="dfd_image_output" width="500"/>
+<img src="https://github.com/user-attachments/assets/3febc560-8cb4-4f6f-a633-264398f99ca1" alt="dfd_image_output" width="1000"/>
 
 ### Figure: Level 1 Hand-drawn Data Flow Diagram
 
