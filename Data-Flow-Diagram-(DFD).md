@@ -6,8 +6,7 @@ MD. Mehedi Hasan
 ### Figure: Level 0 Data Flow Diagram Using Software Tool
 
 
-
-<img width="1000" height="1000" alt="Level-01-DFD" src="https://github.com/user-attachments/assets/9072eae3-4442-4641-b3da-c32960f3ecbd" />
+<img width="1000" height="1000" alt="Level-01-DFD_from_visual_2" src="https://github.com/user-attachments/assets/90d95851-5b05-4fc3-8280-05d45c378240" />
 
 
 ### Figure: Level 1 Data Flow Diagram Using Software Tool (visual Paradigm)  
@@ -47,7 +46,6 @@ The Level-1 DFD demonstrates the complete workflow of the Smart Question Bank pl
 - **Dashboard & Analytics Data (D4):** Stores performance reports, analytics, graphs, statistics, rankings, and dashboard-related information.
 - **AI Plan & Quota Rules (D5):** Stores AI subscription plans, usage limits, query quotas, and AI service rules.
 - **System Configurations (D6):** Stores administrator-defined system settings, platform configurations, and application parameters.
-- **Daily Exam Metrics (D7):** Stores daily random exam data, participation statistics, completion records, and performance metrics.
 
 ## Interactions and Data Flows
 
