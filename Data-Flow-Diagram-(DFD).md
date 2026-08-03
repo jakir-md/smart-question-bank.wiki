@@ -27,7 +27,6 @@ The Level-1 DFD demonstrates the complete workflow of the Smart Question Bank pl
 
 - **Student/User:** Interacts with the system to register, subscribe to plans, access learning content, take exams, view performance dashboards, and ask AI-based doubts.
 - **Admin:** Manages system configurations, learning content, AI plans, subscription settings, and monitors overall system performance.
-- **AI Assistance System:** Provides AI-powered doubt resolution, processes user queries, and manages AI plan quotas and usage.
 
 ### 2. Processes
 
@@ -37,7 +36,6 @@ The Level-1 DFD demonstrates the complete workflow of the Smart Question Bank pl
 - **3. Process Dashboard & Analytics:** Generates dashboards, performance reports, graphs, statistics, and comparisons based on users' exam and learning activities.
 - **4. Provide AI Doubt Assistance:** Allows users to submit questions to the AI system, receives AI-generated responses, and manages AI query limits according to the user's subscription plan.
 - **5. Configure System & Plans:** Enables the Admin to configure system settings, subscription plans, AI quotas, and other platform configurations.
-- **6. Conduct Daily Random Exam:** Generates daily random examinations for users, records participation, and stores daily exam metrics for analysis.
 
 ### 3. Data Source
 
@@ -47,7 +45,7 @@ The Level-1 DFD demonstrates the complete workflow of the Smart Question Bank pl
 - **Dashboard & Analytics Data (D4):** Stores performance reports, analytics, graphs, statistics, rankings, and dashboard-related information.
 - **AI Plan & Quota Rules (D5):** Stores AI subscription plans, usage limits, query quotas, and AI service rules.
 - **System Configurations (D6):** Stores administrator-defined system settings, platform configurations, and application parameters.
-
+- **Daily Exam Question Bank (D7):** Stores Daily Questions .
 ## Interactions and Data Flows
 
 - **Data Exchange:** Data flows between the Student/User, Admin, AI Assistance System, system processes, and data stores to support learning, examinations, analytics, and system management.
