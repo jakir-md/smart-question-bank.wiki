@@ -84,7 +84,7 @@ function multiplyThreeNumbers(a: number, b: number, c: number): number {
 
 ## 2. Class Example
 
-TSDoc can be used to document class definitions, constructors, internal methods, and member modifiers (like `@readonly` or `@private`).
+TSDoc can be used to document class definitions, constructors, internal methods, and member modifiers .
 
 ```typescript
 // =========================================================================
@@ -125,7 +125,6 @@ class Rectangle {
 
 ## 3. Interface & Type Alias Example
 
-Instead of JSDoc's `@typedef`, TSDoc natively documents TypeScript `interface` and `type` structures for strict object definition.
 
 ```typescript
 // =========================================================================
@@ -177,7 +176,6 @@ When TypeDoc processes your TSDoc comments, it produces clean, categorized pages
 
 
 
-* **Interfaces & Types:** Providing clean tabular summaries of properties, nested types, and optional flags.
 ---
 
 ## Pros and Cons of TSDoc
@@ -192,5 +190,4 @@ When TypeDoc processes your TSDoc comments, it produces clean, categorized pages
 ### Cons
 
 * **TypeScript Dependency:** TSDoc cannot be used standalone in plain JavaScript projects without a build step or TypeScript setup.
-* **Cluttered Codebase:** Detailed comments with `@remarks` and `@example` blocks can significantly lengthen your `.ts` source files.
 * **Maintenance Overhead:** Developers must remember to update doc comments whenever function signatures or interface properties change.
